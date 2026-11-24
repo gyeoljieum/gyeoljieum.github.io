@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>결지음 스튜디오 디자인 고르기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;800&family=Noto+Serif+KR:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, quick taps on a phone
+   IDEA an optician's lens test: "1번이 나아요, 2번이 나아요?"
+   PICTURE two phone-sized shop page mockups side by side, differing in one thing
+   COLOUR white ground, ink black, signal red for the chosen side; night #111
+   TYPE Noto Sans KR for the tool, mockups use their own faces
+   LAYOUT question, two frames, four answer buttons; same order on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#f1f1f1);--sub:light-dark(#666,#a5a5a5);--line:light-dark(#e3e3e3,#2b2d31);--acc:#e4002b;--panel:light-dark(#f4f4f4,#1b1d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:20px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 14px;font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:6px 0 16px}
+.q{font-size:clamp(19px,4vw,24px);font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.side{border:2px solid var(--line);border-radius:14px;padding:8px;background:var(--panel);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.side.on{border-color:var(--acc)}
+.side:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tag{display:flex;gap:6px;align-items:baseline;margin:8px 2px 2px;font-size:14px}
+.tag b{font-size:18px;color:var(--acc)}
+.frame{position:relative;height:330px;overflow:hidden;border-radius:10px;background:#fff}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.btn{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Noto Sans KR",sans-serif;cursor:pointer;padding:6px}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.note{width:100%;margin-top:10px;font:16px "Noto Sans KR",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.nav .btn{flex:1}
+.status{font-size:13px;color:var(--sub);margin-top:10px;min-height:20px}
+.sample{font-size:12px;color:var(--sub);margin-top:6px}
+.done h2{font-size:26px;margin:0 0 8px}
+.list{margin:12px 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;font-size:15px}
+.list .c{font-weight:700;white-space:nowrap}
+.list .n{color:var(--sub);font-size:13px;grid-column:2/4}
+@media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{height:300px}.pair{gap:8px}.side{padding:5px}}
+/* mockup */
+.m{position:absolute;inset:0;overflow:hidden;background:var(--mbg);color:var(--mink);font-size:10px;line-height:1.5;font-family:"Noto Sans KR",sans-serif}
+.m .ph{background:linear-gradient(160deg,#9fb8ad,#5d7f74 55%,#3d564f)}
+.m .ph.g2{background:linear-gradient(160deg,#e8c9a0,#c48a5a)}
+.m .ph.g3{background:linear-gradient(160deg,#c9cfd8,#7d8796)}
+.m .ttl{font-family:var(--tf);font-weight:var(--tw);font-size:21px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.m .sm{font-size:10px;opacity:.75;margin:4px 0 0}
+.m .mb{display:inline-block;margin-top:8px;padding:5px 12px;font-weight:700;font-size:10px}
+.m .mb.fill{background:var(--macc);color:var(--mbtn)}
+.m .mb.line{border:1.5px solid var(--macc);color:var(--macc)}
+.m .hf{position:relative;height:var(--hh)}
+.m .hf .ph{position:absolute;inset:0}
+.m .hf .tx{position:absolute;left:0;right:0;bottom:0;padding:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.m .hs{display:grid;grid-template-columns:1fr 1fr;min-height:120px}
+.m .hs .tx{padding:12px 10px;display:flex;flex-direction:column;justify-content:center}
+.m .sec{padding:var(--pad) 12px}
+.m .sec.band{background:var(--mband)}
+.m .sec.line{border-top:1px solid var(--mline)}
+.m .h{font-weight:700;font-size:11px;margin:0 0 6px}
+.m .g{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.m .card{background:var(--mcard);overflow:hidden}
+.m .row{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dotted var(--mline)}
+.m .ic{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--macc);margin-right:5px;vertical-align:-1px}
+.m .stk{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:var(--mbg);border-top:1px solid var(--mline);display:flex;justify-content:space-between;align-items:center}
+.m .q2{font-family:var(--tf);font-size:14px;line-height:1.35}
+.m .dp{height:100%;display:flex;flex-direction:column}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><h1>디자인 고르기</h1><p class="lead">불러오는 중입니다</p></div>
+<script>
+{
+const D={hero:'full',ht:'name',tf:'sans',tw:'light',pal:'mono',bg:'cream',dens:'airy',rad:12,photos:'one',menu:'cards',btn:'fill',shape:'square',sticky:false,sect:'line',align:'left',deco:false,icons:false,review:'quote',info:'table',intro:'short',shadow:true};
+const HOME=[
+{k:'hero',t:'첫 화면',a:['사진을 화면 가득',{hero:'full'}],b:['사진과 글을 반씩',{hero:'split'}]},
+{k:'heroText',t:'첫 화면에 가장 크게 보일 것',a:['가게 이름',{ht:'name'}],b:['가게를 소개하는 한 문장',{ht:'line'}]},
+{k:'font',t:'제목 글씨',a:['붓끝이 있는 명조',{tf:'serif'}],b:['반듯한 고딕',{tf:'sans'}]},
+{k:'weight',t:'제목 굵기',a:['굵고 힘 있게',{tw:'bold'}],b:['가늘고 차분하게',{tw:'light'}]},
+{k:'bg',t:'바탕색',a:['깨끗한 흰색',{bg:'white'}],b:['따뜻한 미색',{bg:'cream'}],s:['intro']},
+{k:'dark',t:'전체 밝기',a:['밝은 화면',{bg:'cream'}],b:['어두운 화면',{bg:'dark'}],s:['menu']},
+{k:'palette',t:'색 쓰는 양',a:['흑백에 포인트 한 색',{pal:'mono'}],b:['가게 색 두세 가지',{pal:'brand'}],s:['menu']},
+{k:'density',t:'여백',a:['넉넉하게, 꼭 필요한 것만',{dens:'airy'}],b:['촘촘하게, 정보를 많이',{dens:'dense'}],s:['menu','info']},
+{k:'menu',t:'메뉴·상품 보여 주기',a:['사진 카드',{menu:'cards'}],b:['글자 목록과 가격',{menu:'list'}],s:['menu']},
+{k:'intro',t:'가게 소개글',a:['짧게 세 줄',{intro:'short'}],b:['이야기처럼 길게',{intro:'long'}],s:['intro']}
+];
+const DETAIL=[
+{k:'dFirst',t:'상세페이지 첫 장',a:['제품 사진 크게 + 제품 이름',{d:'product'}],b:['손님의 고민을 짚는 문장 크게',{d:'problem'}],x:1},
+{k:'dPanel',t:'한 장에 담는 양',a:['한 장에 내용 하나, 큰 글씨',{d:'one'}],b:['한 장에 내용 여러 개',{d:'many'}],x:1},
+{k:'font',t:'제목 글씨',a:['붓끝이 있는 명조',{tf:'serif'}],b:['반듯한 고딕',{tf:'sans'}]},
+{k:'bg',t:'바탕색',a:['깨끗한 흰색',{bg:'white'}],b:['따뜻한 미색',{bg:'cream'}],s:['intro']},
+{k:'dark',t:'전체 밝기',a:['밝은 화면',{bg:'cream'}],b:['어두운 화면',{bg:'dark'}],s:['menu']},
+{k:'palette',t:'색 쓰는 양',a:['흑백에 포인트 한 색',{pal:'mono'}],b:['브랜드 색 두세 가지',{pal:'brand'}],s:['menu']}
+];
+const MODE=location.hash==='#detail'?'detail':'home';
+const PAIRS=MODE==='detail'?DETAIL:HOME;
+const PALS={white:{bg:'#ffffff',ink:'#1a1a1a',line:'#e4e4e4',card:'#f3f3f3'},cream:{bg:'#f6efe3',ink:'#2b2420',line:'#e2d6c3',card:'#ece2d2'},dark:{bg:'#17191b',ink:'#f2efe9',line:'#34373b',card:'#24272a'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mock(o,show){
+  const P={...D,...o},C=PALS[P.bg],dark=P.bg==='dark';
+  const acc=P.pal==='brand'?'#2f6f5e':(dark?'#f2efe9':'#1a1a1a');
+  const band=P.pal==='brand'?(dark?'#20302b':'#e6efe9'):(dark?'#202326':'#f1f1f1');
+  const pad=P.dens==='airy'?'16px':'8px',r=P.rad+'px',sh=P.shadow?'box-shadow:0 3px 8px rgba(0,0,0,.18);':'';
+  const ttl=P.ht==='name'?['물결다방','골목 끝, 물소리 나는 찻집']:['골목 끝, 물소리 나는 찻집','물결다방'];
+  const und=P.deco?'<svg width="70" height="8" viewBox="0 0 70 8" style="display:block;margin-top:3px'+(P.align==='center'?';margin-inline:auto':'')+'"><path d="M2 5 Q12 1 22 5 T42 5 T68 4" fill="none" stroke="'+acc+'" stroke-width="2" stroke-linecap="round"/></svg>':'';
+  const bt=(t)=>'<span class="mb '+P.btn+'" style="border-radius:'+(P.shape==='pill'?'99px':'2px')+'">'+t+'</span>';
+  const T='<p class="ttl">'+ttl[0]+'</p>'+und+'<p class="sm">'+ttl[1]+'</p>'+(P.sticky?'':bt('예약하기'));
+  const hero=P.hero==='full'?'<div class="hf" style="--hh:'+(P.dens==='airy'?'170px':'130px')+'"><div class="ph"></div><div class="tx">'+T+'</div></div>':'<div class="hs"><div class="tx">'+T+'</div><div class="ph"></div></div>';
+  const sec=(h,inner)=>'<div class="sec '+P.sect+'">'+(h?'<p class="h">'+h+'</p>':'')+inner+'</div>';
+  const items=P.dens==='airy'?[['유자차','6,000'],['쌍화차','6,500']]:[['유자차','6,000'],['쌍화차','6,500'],['대추차','6,500'],['단팥죽','7,000']];
+  const S={
+    intro:()=>sec('소개',P.intro==='short'?'<p style="margin:0">오래된 한옥을 고쳐 만든 찻집입니다.<br>직접 달인 전통차를 냅니다.<br>창가 자리에서 개울 소리가 들립니다.</p>':'<p style="margin:0">할머니가 살던 한옥을 2년 동안 손수 고쳐 문을 열었습니다. 대추와 생강은 매주 시장에서 골라 하루를 꼬박 달이고, 유자는 겨울마다 직접 청을 담급니다. 창을 열면 골목 끝 개울 소리가 들려서, 혼자 와서 책을 읽다 가시는 분이 많습니다.</p>'),
+    menu:()=>sec('메뉴',P.menu==='cards'?'<div class="g">'+items.map((m,i)=>'<div class="card" style="border-radius:'+r+';'+sh+'"><div class="ph '+(i%2?'g2':'')+'" style="height:'+(P.dens==='airy'?'54px':'34px')+'"></div><div style="padding:4px 5px"><b>'+m[0]+'</b><br>'+m[1]+'원</div></div>').join('')+'</div>':items.map(m=>'<div class="row"><span>'+m[0]+'</span><b>'+m[1]+'원</b></div>').join('')),
+    photos:()=>sec('공간',P.photos==='one'?'<div class="ph" style="height:150px;border-radius:'+r+'"></div>':'<div class="g">'+[0,1,2,3].map(i=>'<div class="ph '+['','g2','g3',''][i]+'" style="height:72px;border-radius:'+r+'"></div>').join('')+'</div>'),
+    review:()=>sec('후기',P.review==='quote'?'<p class="q2">“창가에 앉아 있으면<br>시간이 느리게 가요.”</p><p class="sm">방문 손님</p>':'<div class="g">'+['차가 진하고 달지 않아요.','조용해서 혼자 오기 좋아요.','유자차 또 마시러 올게요.','사장님이 친절해요.'].map(t=>'<div class="card" style="padding:6px;border-radius:'+r+';'+sh+'">'+t+'</div>').join('')+'</div>'),
+    info:()=>{const ic=P.icons?'<span class="ic"></span>':'';return sec('오시는 길',P.info==='table'?[['영업','11:00–21:00'],['휴무','매주 월요일'],['주소','고양시 일산동구 정발산로 00'],['전화','031-555-0123']].map(x=>'<div class="row"><span>'+ic+x[0]+'</span><span>'+x[1]+'</span></div>').join(''):'<p style="margin:0">'+ic+'월요일을 빼고 매일 오전 11시부터 밤 9시까지 엽니다. 정발산역 2번 출구에서 걸어서 7분, 골목 끝 파란 대문 집입니다.</p>')}
+  };
+  const body=hero+(show||[]).map(s=>S[s]()).join('');
+  const stk=P.sticky?'<div class="stk"><b>물결다방</b>'+bt('예약하기').replace('margin-top:8px','')+'</div>':'';
+  return '<div class="m" style="--mbg:'+C.bg+';--mink:'+C.ink+';--mline:'+C.line+';--mcard:'+C.card+';--macc:'+acc+';--mbtn:'+(dark&&P.pal!=='brand'?'#17191b':'#fff')+';--mband:'+band+';--pad:'+pad+';--tf:'+(P.tf==='serif'?'"Noto Serif KR",serif':'"Noto Sans KR",sans-serif')+';--tw:'+(P.tw==='bold'?800:300)+';text-align:'+P.align+'">'+body+stk+'</div>';
+}
+function dmock(o){
+  const v=o.d,ser='"Noto Serif KR",serif';
+  if(v==='product')return '<div class="m" style="--mbg:#fff;--mink:#1a1a1a"><div class="dp"><div class="ph g2" style="flex:1"></div><div style="padding:14px 12px"><p class="sm" style="margin:0">고양 공방 수제청</p><p class="ttl" style="--tf:'+ser+';--tw:800;font-size:22px">수제 유자청 500g</p><p class="sm">국산 유자와 설탕 두 가지만 넣었습니다.</p></div></div></div>';
+  if(v==='problem')return '<div class="m" style="--mbg:#2b2622;--mink:#fff"><div class="dp"><div style="padding:22px 14px 10px"><p class="ttl" style="--tf:'+ser+';--tw:800;font-size:24px;line-height:1.2">아침마다<br>목이 칼칼하다면</p><p class="sm" style="margin-top:10px">따뜻한 물 한 잔에 한 숟갈.</p></div><div class="ph g2" style="flex:1;margin:0 14px 14px;opacity:.85"></div></div></div>';
+  if(v==='one')return '<div class="m" style="--mbg:#f6efe3;--mink:#2b2420"><div class="dp" style="justify-content:center;padding:18px;text-align:center"><p class="sm" style="margin:0 0 8px">포인트 1</p><p class="ttl" style="--tf:\'Noto Sans KR\';--tw:800;font-size:26px;line-height:1.2">재료는<br>딱 두 가지</p><p class="sm" style="margin-top:10px">국산 유자, 설탕. 그 외엔 넣지 않았습니다.</p><div class="ph g2" style="height:90px;margin-top:14px;border-radius:8px"></div></div></div>';
+  return '<div class="m" style="--mbg:#f6efe3;--mink:#2b2420"><div style="padding:12px"><p class="ttl" style="--tf:\'Noto Sans KR\';--tw:800;font-size:16px">이래서 다릅니다</p>'+[['재료 두 가지','국산 유자, 설탕만'],['손으로 썰기','껍질째 얇게 채 썰어 씹히는 맛'],['작은 병 배송','500g 유리병, 깨짐 방지 포장'],['보관','개봉 후 냉장 3개월']].map((x,i)=>'<div style="display:grid;grid-template-columns:44px 1fr;gap:7px;margin-top:9px"><div class="ph '+(i%2?'g2':'')+'" style="height:40px;border-radius:5px"></div><div><b>'+x[0]+'</b><br><span class="sm">'+x[1]+'</span></div></div>').join('')+'</div></div>';
+}
+const KEY='gj-pick-'+MODE;
+const st={i:0,picks:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.picks)Object.assign(st,s)}catch(e){}
+let msg='';
+const app=document.getElementById('app');
+const CH={A:'A',B:'B',both:'둘 다 괜찮음',none:'둘 다 별로'};
+const NAME=MODE==='detail'?'상세페이지':'홈페이지';
+function label(p,c){return c==='A'?'A '+p.a[0]:c==='B'?'B '+p.b[0]:CH[c]}
+function setMsg(t){msg=t;const el=document.getElementById('status');if(el)el.textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function summary(){return '[결지음 '+NAME+' 디자인 고르기 결과]\n'+PAIRS.map((p,i)=>{const v=st.picks[p.k];return (i+1)+'. '+p.t+': '+(v?label(p,v.c)+(v.n?' (메모: '+v.n+')':''):'건너뜀')}).join('\n')}
+function render(){
+  if(st.i>=PAIRS.length){
+    app.innerHTML='<div class="done"><h1>'+NAME+' 디자인 고르기</h1><h2>다 고르셨습니다</h2><p class="lead">아래 결과를 복사해 숨고(크몽) 채팅에 붙여 넣어 주세요. 이 결과에 맞춰 첫 초안을 만들어 드립니다.</p><ul class="list">'+PAIRS.map((p,i)=>{const v=st.picks[p.k];return '<li><span>'+(i+1)+'</span><span>'+esc(p.t)+'</span><span class="c">'+(v?esc(v.c==='A'?'A':v.c==='B'?'B':CH[v.c]):'–')+'</span>'+(v?'<span class="n">'+esc(label(p,v.c))+(v.n?' · '+esc(v.n):'')+'</span>':'')+'</li>'}).join('')+'</ul><div class="nav"><button class="btn" id="back">다시 고르기</button><button class="btn main" id="copy">결과 복사</button></div><p class="status" id="status">'+esc(msg)+'</p><textarea class="note" id="raw" rows="6" readonly aria-label="결과 글">'+esc(summary())+'</textarea><p class="sample">복사 버튼이 안 되면 위 칸의 글을 길게 눌러 전체 선택 후 복사해 주세요. 고르신 내용은 이 기기에만 남고 따로 저장되지 않습니다.</p></div>';
+    document.getElementById('back').onclick=()=>{st.i=0;render()};
+    document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());setMsg('복사했습니다. 채팅에 붙여 넣어 주세요.')}catch(e){const r=document.getElementById('raw');r.focus();r.select();setMsg('아래 칸의 글을 선택해 두었습니다. 복사해 붙여 넣어 주세요.')}};
+    return;
+  }
+  const p=PAIRS[st.i],v=st.picks[p.k]||{};
+  const fr=o=>p.x?dmock(o):mock(o,p.s||['intro','menu']);
+  app.innerHTML='<h1>'+NAME+' 디자인 고르기</h1><p class="lead">두 화면은 한 가지만 다릅니다. 오래 고민하지 마시고 먼저 마음이 가는 쪽을 눌러 주세요. '+PAIRS.length+'문항, 2~3분이면 끝납니다.</p><div class="bar"><i style="width:'+(st.i/PAIRS.length*100)+'%"></i></div><div class="meta"><span>'+(st.i+1)+' / '+PAIRS.length+'</span><span>결지음 스튜디오</span></div><p class="q">'+esc(p.t)+'</p><div class="pair">'+['A','B'].map(s=>{const it=s==='A'?p.a:p.b;return '<button class="side'+(v.c===s?' on':'')+'" data-c="'+s+'" aria-label="'+s+' '+esc(it[0])+'"><div class="frame">'+fr(it[1])+'</div><div class="tag"><b>'+s+'</b><span>'+esc(it[0])+'</span></div></button>'}).join('')+'</div><div class="ans">'+[['A','A가 좋음'],['B','B가 좋음'],['both','둘 다 괜찮음'],['none','둘 다 별로']].map(x=>'<button class="btn'+(v.c===x[0]?' sel':'')+'" data-c="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><input class="note" id="note" placeholder="덧붙일 말이 있으면 한 줄 (비워 두셔도 됩니다)" value="'+esc(v.n||'')+'"><div class="nav"><button class="btn" id="prev"'+(st.i?'':' disabled')+'>이전</button><button class="btn" id="skip">건너뛰기</button></div><p class="sample">화면 속 가게 이름·제품·문구는 고르기용 예시입니다. 실제 작업은 보내 주신 사진과 내용으로 만듭니다.</p>';
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>pick(b.dataset.c));
+  document.getElementById('prev').onclick=()=>{if(st.i>0){st.i--;render()}};
+  document.getElementById('skip').onclick=()=>{st.i++;save();render()};
+}
+function pick(c){
+  const p=PAIRS[st.i],note=(document.getElementById('note')||{}).value||'';
+  st.picks[p.k]={c,n:note.trim()};st.i++;save();render();window.scrollTo(0,0);
+}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||st.i>=PAIRS.length)return;const m={'1':'A','2':'B','3':'both','4':'none'}[e.key];if(m)pick(m)});
+window.addEventListener('hashchange',()=>location.reload());
+render();
+}
+</script>
+</body>
+</html>
