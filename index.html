@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>결지음 스튜디오 — 작은 가게의 한 페이지</title>
-<meta name="description" content="결지음 스튜디오는 1인 공방과 작은 동네 가게의 한 페이지 홈페이지와 상품 상세페이지를 만듭니다.">
+<title>결지음 스튜디오 | 구글시트 자동화와 가게 홈페이지</title>
+<meta name="description" content="결지음 스튜디오는 작은 가게의 구글시트 자동화와 한 페이지 홈페이지, 상품 상세페이지를 만듭니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,23 +50,55 @@ ol.steps span{color:var(--muted);font-size:14px}
 .contact h2{color:#fff}
 .contact p{margin:0;color:#dfe6dc}
 footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
+.merge{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:24px;align-items:center}
+.from{display:grid;gap:12px}
+.merge table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:15px}
+.merge caption{text-align:left;font-size:14px;font-weight:500;color:var(--muted);padding:0 0 4px}
+.merge td{padding:8px 14px;border-top:1px solid var(--line)}
+.merge td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.from .off td{color:var(--muted)}.from .off td:first-child{text-decoration:line-through}
+.to table{border:2px solid var(--accent);font-size:18px}
+.to caption{font-size:18px;font-weight:700;color:var(--ink);padding-bottom:8px}
+.to td{padding:18px 20px}.to td+td{font-size:32px;font-weight:700;line-height:1.1;color:var(--accent)}
+.to p{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.arrow{width:16px;height:16px;border:solid var(--accent);border-width:3px 3px 0 0;transform:rotate(45deg);justify-self:center}
+.more{margin-top:32px}.more p{margin:0 0 12px;max-width:680px}
+.more a{display:inline-block;margin:0 20px 8px 0;padding:6px 0;color:var(--accent);font-weight:500;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p,span{word-break:keep-all}
+@media (max-width:760px){.merge{grid-template-columns:1fr;gap:16px}.arrow{transform:rotate(135deg);margin:0 0 8px}}
 @media (prefers-reduced-motion:reduce){.work{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#">결지음 스튜디오</a>
-  <nav><a href="#works">작업 예시</a><a href="#services">하는 일</a><a href="#process">진행 방식</a><a href="#contact">문의</a></nav>
+  <nav><a href="#sheets">시트</a><a href="#works">홈페이지</a><a href="#services">하는 일</a><a href="#process">진행 방식</a><a href="#contact">문의</a></nav>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap">
-  <h1>작은 가게가 링크 하나로<br>소개되도록</h1>
-  <p>결지음 스튜디오는 인스타를 하는 1인 공방과 작은 동네 가게의 한 페이지 홈페이지와 상품 상세페이지를 만듭니다. 가게의 분위기를 먼저 듣고, 손님이 궁금해하는 것만 차분하게 정리합니다.</p>
+  <h1>작은 가게의 손 가는 일을<br>덜어 드립니다</h1>
+  <p>매번 손으로 합치던 주문표는 구글시트가 모으게 하고, 가게 소개는 링크 하나에 담습니다. 지금 하시는 방식을 먼저 보고, 꼭 필요한 것만 만듭니다.</p>
 </div></div>
 
+<section id="sheets"><div class="wrap">
+  <h2>주문표 세 장이 한 장으로</h2>
+  <p class="lead">쇼핑몰마다 다르게 적힌 상품 이름을 하나로 세고, 취소된 주문은 뺍니다.</p>
+  <div class="merge">
+    <div class="from"><table><caption>스마트스토어</caption><tr><td>린넨 앞치마 / 베이지</td><td>2</td></tr><tr><td>유리 물병</td><td>1</td></tr></table><table><caption>쿠팡</caption><tr><td>앞치마(베이지)</td><td>1</td></tr><tr><td>유리물병 500ml</td><td>4</td></tr></table><table><caption>자사몰</caption><tr><td>린넨앞치마 베이지</td><td>1</td></tr><tr class=off><td>유리 물병</td><td>2 취소</td></tr></table></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="to"><table><caption>오늘 보낼 개수</caption><tr><td>린넨 앞치마 베이지</td><td>4</td></tr><tr><td>유리 물병</td><td>5</td></tr></table><p>취소된 주문 1건은 뺐습니다.</p></div>
+  </div>
+  <p class="note">이해를 돕기 위한 예시 자료입니다. 주문표는 쇼핑몰에서 직접 내려받아 붙여넣으시면 됩니다.</p>
+  <div class="more">
+    <p>이런 일도 줄여 드립니다. 날짜별이나 상품별 합계 내기, 겹친 줄 찾기, 수수료와 원가를 빼고 남은 돈 계산하기, 구글폼으로 받은 접수 정리하기.</p>
+    <p><a href="https://kmong.com/gig/949327">구글시트 자동화 자세히 보기</a><a href="https://kmong.com/gig/949939">쇼핑몰 정산 시트 자세히 보기</a></p>
+  </div>
+</div></section>
+
 <section id="works"><div class="wrap">
-  <h2>작업 예시</h2>
+  <h2>홈페이지 예시</h2>
   <p class="lead">눌러서 실제 페이지를 휴대폰과 컴퓨터에서 확인해 보세요.</p>
   <div class="works">
     <a class="work" href="./madang.html">
@@ -93,20 +125,21 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
   <h2>하는 일</h2>
   <p class="lead">작게, 그러나 한 건 한 건 제대로 만듭니다.</p>
   <div class="services">
+    <div class="svc"><h3>구글시트 자동화</h3><p>쓰시던 표나 화면 캡처를 보고, 매번 손으로 하던 정리와 계산을 시트가 하게 만듭니다. 엑셀로 하시던 일은 구글시트로 옮겨 드립니다.</p></div>
     <div class="svc"><h3>한 페이지 홈페이지</h3><p>가게 소개, 메뉴나 상품, 가격, 위치, 예약 방법을 한 페이지에 담아 인스타 프로필 링크로 쓸 수 있게 만듭니다.</p></div>
     <div class="svc"><h3>상품 상세페이지</h3><p>스마트스토어나 판매 페이지에 올릴 상품 설명 이미지를 기획부터 디자인까지 만듭니다.</p></div>
-    <div class="svc"><h3>AI를 함께 씁니다</h3><p>기획과 글, 디자인 제작에 AI를 활용합니다. 결과물은 사람이 직접 확인하고 다듬어서 드립니다.</p></div>
   </div>
+  <p class="note">기획과 글, 디자인, 시트 제작에 AI 도구를 함께 씁니다. 드리기 전에 직접 확인하고 다듬습니다.</p>
 </div></section>
 
 <section id="process"><div class="wrap">
   <h2>진행 방식</h2>
   <p class="lead">연락부터 납품까지 플랫폼 채팅 안에서 진행합니다.</p>
   <ol class="steps">
-    <li><b>자료 받기</b><span>가게 정보와 사진, 원하는 분위기를 받습니다.</span></li>
-    <li><b>초안</b><span>첫 페이지를 만들어 보여 드립니다.</span></li>
-    <li><b>수정 2회</b><span>보시고 고칠 부분을 두 번까지 반영합니다.</span></li>
-    <li><b>납품</b><span>완성된 페이지와 주소를 전달합니다.</span></li>
+    <li><b>보내기</b><span>쓰시던 표나 화면 캡처, 가게 사진을 보내 주세요.</span></li>
+    <li><b>정하기</b><span>무엇을 만들지와 금액, 날짜를 시작 전에 알려 드립니다.</span></li>
+    <li><b>만들기</b><span>시트는 사본에서 만들어 시험하고, 홈페이지는 초안을 먼저 보여 드립니다.</span></li>
+    <li><b>드리기</b><span>상품마다 정한 횟수 안에서 고친 뒤 완성본을 드립니다.</span></li>
   </ol>
 </div></section>
 
