@@ -12,9 +12,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="결지음">
 <meta property="og:url" content="https://gyeoljieum.github.io/">
-<meta property="og:title" content="귀찮은 시트 작업, 파일만 보내세요">
-<meta property="og:description" content="여러 표 모으기, 겹친 줄 찾기, 날짜별 합계처럼 손으로 하던 시트 작업을 구글시트가 하게 만듭니다.">
-<meta property="og:image" content="https://gyeoljieum.github.io/img/share.jpg?4">
+<meta property="og:title" content="구글시트 자동화, 파일만 보내세요 | 결지음">
+<meta property="og:description" content="매번 손으로 합치고 세던 표를 구글시트가 하게 만듭니다.">
+<meta property="og:image" content="https://gyeoljieum.github.io/img/share.jpg?5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -225,6 +225,7 @@ a:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid var(
     });
   }
   num.textContent=0;
+  addEventListener('beforeprint',function(){num.textContent=9});addEventListener('afterprint',function(){num.textContent=sum});
   var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){o.disconnect();gather()}},{threshold:.6});o.observe(to);
   // 3. 내려가면 칸이 살짝 떠오른다
   var rv=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){
