@@ -100,6 +100,19 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--text);outline-offset
 video{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px;border-radius:0}
 .exs{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr;gap:22px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ex img{transition:none}}
+/* 시안 가 */
+.hero{padding:clamp(32px,4.6vw,60px) 0 clamp(48px,6vw,80px)}
+.hero .wrap{display:block}
+.say{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px clamp(28px,4vw,56px);align-items:end}
+h1{font-size:clamp(46px,7.2vw,88px);line-height:1.1;letter-spacing:-.04em}
+.hero .say p{margin:0;font-size:19px}
+.go{margin-top:20px}
+.sheet{margin-top:clamp(32px,3.6vw,44px);font-size:18px}
+.sheet tr.sum th,.sheet tr.sum td{background:var(--tint);font-weight:800;border-top:0;border-bottom:2px solid var(--blue)}
+.sheet tr.sum td:last-child{font-size:24px}
+.sheet tbody tr:last-child th{border-radius:0 0 0 14px}.sheet tbody tr:last-child td:last-child{border-radius:0 0 14px 0}
+@media (max-width:900px){.say{grid-template-columns:1fr}}
+@media (max-width:560px){.hero .say p{font-size:18px}.sheet{font-size:15px}}
 </style>
 </head>
 <body>
@@ -111,18 +124,15 @@ video{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px;border-radius
 
 <main>
 <div class="hero"><div class="wrap">
-  <div>
-    <h1>귀찮은 시트 작업<b>파일만 보내세요</b></h1>
-    <p>매번 손으로 합치고 세던 표를 구글시트가 하게 만듭니다. 무엇을 줄일 수 있는지 먼저 적어 드립니다.</p>
-    <div class="go"><a class="btn fill" href="https://kmong.com/gig/949327">크몽에서 문의하기</a><a class="btn line" href="https://kmong.com/gig/949939">쇼핑몰 정산 시트 보기</a></div>
+  <div class="say">
+    <h1>구글시트 자동화<b>파일만 보내세요</b></h1>
+    <div><p>매번 손으로 합치고 세던 표를 구글시트가 하게 만듭니다.</p>
+    <div class="go"><a class="btn fill" href="https://kmong.com/gig/949327">크몽에서 문의하기</a></div></div>
   </div>
-  <div>
-    <table class="sheet"><caption>쇼핑몰 세 곳의 주문을 모은 시트</caption>
-    <thead><tr><th scope="col">상품</th><th scope="col">스마트<wbr>스토어</th><th scope="col">쿠팡</th><th scope="col">자사몰</th><th scope="col">보낼 개수</th></tr></thead>
-    <tbody><tr><th scope="row">원목 트레이 <i>소</i></th><td>11</td><td>0</td><td>5</td><td>16</td></tr><tr><th scope="row">유리 보관용기 3종</th><td>5</td><td>6</td><td>1</td><td>12</td></tr><tr><th scope="row">원목 트레이 <i>대</i></th><td>2</td><td>5</td><td>2</td><td>9</td></tr><tr><th scope="row">주방 매트 <i>베이지</i></th><td>5</td><td>0</td><td>3</td><td>8</td></tr><tr><th scope="row">면 행주 10장</th><td>2</td><td>5</td><td>0</td><td>7</td></tr><tr><th scope="row">보온 텀블러 500ml <i>블랙</i></th><td>0</td><td>4</td><td>3</td><td>7</td></tr><tr><th scope="row">주방 매트 <i>그레이</i></th><td>4</td><td>3</td><td>0</td><td>7</td></tr><tr><th scope="row">보온 텀블러 500ml <i>아이보리</i></th><td>0</td><td>3</td><td>0</td><td>3</td></tr><tr><th scope="row">선물 포장 상자</th><td>0</td><td>0</td><td>2</td><td>2</td></tr></tbody>
-    <tfoot><tr><th scope="row">합계</th><td>29</td><td>26</td><td>16</td><td>71</td></tr></tfoot></table>
-    <p class="fake">가짜 자료로 만든 예시입니다.</p>
-  </div>
+  <table class="sheet"><caption>쇼핑몰 세 곳의 주문을 모은 시트</caption>
+  <thead><tr><th scope="col">상품</th><th scope="col">스마트<wbr>스토어</th><th scope="col">쿠팡</th><th scope="col">자사몰</th><th scope="col">보낼 개수</th></tr></thead>
+  <tbody><tr class="sum"><th scope="row">합계</th><td>29</td><td>26</td><td>16</td><td>71</td></tr><tr><th scope="row">원목 트레이 <i>소</i></th><td>11</td><td>0</td><td>5</td><td>16</td></tr><tr><th scope="row">유리 보관용기 3종</th><td>5</td><td>6</td><td>1</td><td>12</td></tr><tr><th scope="row">원목 트레이 <i>대</i></th><td>2</td><td>5</td><td>2</td><td>9</td></tr><tr><th scope="row">주방 매트 <i>베이지</i></th><td>5</td><td>0</td><td>3</td><td>8</td></tr><tr><th scope="row">면 행주 10장</th><td>2</td><td>5</td><td>0</td><td>7</td></tr><tr><th scope="row">보온 텀블러 500ml <i>블랙</i></th><td>0</td><td>4</td><td>3</td><td>7</td></tr><tr><th scope="row">주방 매트 <i>그레이</i></th><td>4</td><td>3</td><td>0</td><td>7</td></tr><tr><th scope="row">보온 텀블러 500ml <i>아이보리</i></th><td>0</td><td>3</td><td>0</td><td>3</td></tr><tr><th scope="row">선물 포장 상자</th><td>0</td><td>0</td><td>2</td><td>2</td></tr></tbody></table>
+  <p class="fake">가짜 자료로 만든 예시입니다.</p>
 </div></div>
 
 <section id="sheets" class="demo"><div class="wrap">
