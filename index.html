@@ -3,136 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>결지음 스튜디오 | 구글시트 자동화와 가게 홈페이지</title>
-<meta name="description" content="결지음 스튜디오는 작은 가게의 구글시트 자동화와 한 페이지 홈페이지, 상품 상세페이지를 만듭니다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<title>결지음 | 구글시트 자동화와 가게 홈페이지</title>
+<meta name="description" content="여러 표 모으기, 겹친 줄 찾기, 날짜별 합계처럼 손으로 하던 시트 작업을 구글시트가 하게 만듭니다.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://gyeoljieum.github.io/">
+<link rel="icon" type="image/svg+xml" href="./img/icon.svg?4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="결지음">
+<meta property="og:url" content="https://gyeoljieum.github.io/">
+<meta property="og:title" content="귀찮은 시트 작업, 파일만 보내세요">
+<meta property="og:description" content="여러 표 모으기, 겹친 줄 찾기, 날짜별 합계처럼 손으로 하던 시트 작업을 구글시트가 하게 만듭니다.">
+<meta property="og:image" content="https://gyeoljieum.github.io/img/share.jpg?4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#f6f2ea;--paper:#fffdf8;--ink:#2b2a26;--muted:#6b665c;--line:#e3dccd;--accent:#3f5a4a;--accent-soft:#e4ebe3}
+:root{--blue:#2450F5;--deep:#1B40CF;--sky:#8FD0FF;--pale:#F3F8FF;--tint:#E3F0FF;--white:#fff;--text:#17181A;--soft:#4C5566;--rule:#D3E2F5}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--text);font:500 17px/1.6 'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}p,span{text-wrap:pretty}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
-header{padding:22px 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-family:'Gowun Batang',serif;font-weight:700;font-size:20px;text-decoration:none}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink)}
-.hero{padding:clamp(56px,9vw,112px) 0 clamp(40px,6vw,72px)}
-.hero h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5.4vw,52px);line-height:1.2;margin:0 0 20px;text-wrap:balance;font-weight:700}
-.hero p{max-width:620px;color:var(--muted);font-size:17px;margin:0}
-section{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
-h2{font-family:'Gowun Batang',serif;font-size:clamp(24px,3.2vw,32px);margin:0 0 8px}
-.lead{color:var(--muted);margin:0 0 32px}
-.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.work{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.work:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(60,50,30,.1)}
-.thumb{aspect-ratio:16/10;display:grid;place-items:center;font-family:'Gowun Batang',serif;font-size:26px;font-weight:700}
-.t1{background:#f3e3dd;color:#8a4a3c}.t2{background:#e7e1d4;color:#6b5a3e}.t3{background:#dfe6dc;color:#3f5a4a}.t4{background:#f1e6c8;color:#7a5a1e}
-.work .body{padding:18px 20px 22px}
-.work h3{margin:0 0 4px;font-size:18px}
-.work p{margin:0;color:var(--muted);font-size:15px}
-.tag{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px}
-.note{margin-top:18px;font-size:14px;color:var(--muted)}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.svc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
-.svc h3{margin:0 0 8px;font-size:18px}
-.svc p{margin:0;color:var(--muted);font-size:15px}
-ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;counter-reset:s}
-ol.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;margin-bottom:8px}
-ol.steps b{display:block}
-ol.steps span{color:var(--muted);font-size:14px}
-.contact{background:var(--accent);color:#f3f1ea;border-radius:20px;padding:clamp(28px,4vw,44px)}
-.contact h2{color:#fff}
-.contact p{margin:0;color:#dfe6dc}
-footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
-.merge{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:24px;align-items:center}
-.from{display:grid;gap:12px}
-.merge table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:15px}
-.merge caption{text-align:left;font-size:14px;font-weight:500;color:var(--muted);padding:0 0 4px}
-.merge td{padding:8px 14px;border-top:1px solid var(--line)}
-.merge td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.from .off td{color:var(--muted)}.from .off td:first-child{text-decoration:line-through}
-.to table{border:2px solid var(--accent);font-size:18px}
-.to caption{font-size:18px;font-weight:700;color:var(--ink);padding-bottom:8px}
-.to td{padding:18px 20px}.to td+td{font-size:32px;font-weight:700;line-height:1.1;color:var(--accent)}
-.to p{margin:10px 0 0;font-size:15px;color:var(--muted)}
-.arrow{width:16px;height:16px;border:solid var(--accent);border-width:3px 3px 0 0;transform:rotate(45deg);justify-self:center}
-.more{margin-top:32px}.more p{margin:0 0 12px;max-width:680px}
-.more a{display:inline-block;margin:0 20px 8px 0;padding:6px 0;color:var(--accent);font-weight:500;text-underline-offset:4px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1,h2,h3,p,span{word-break:keep-all}
-@media (max-width:760px){.merge{grid-template-columns:1fr;gap:16px}.arrow{transform:rotate(135deg);margin:0 0 8px}}
-@media (prefers-reduced-motion:reduce){.work{transition:none}html{scroll-behavior:auto}}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,20px)}
+.top{position:sticky;top:0;z-index:5;background:var(--white);box-shadow:0 1px 0 var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:8px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;font-size:19px;font-weight:700;text-decoration:none;white-space:nowrap}
+.logo img{width:34px;height:34px}
+.top nav{display:flex}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:16px;color:var(--soft);text-decoration:none}
+.top nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap}
+.fill{background:var(--blue);color:#fff}.fill:hover{background:var(--deep)}
+.line{background:var(--white);color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}.line:hover{background:var(--tint)}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px;border-radius:10px}
+.hero{background:linear-gradient(180deg,#F3F8FF 0%,#D9EBFF 60%,#B9DDFF 100%);padding:clamp(36px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,64px);align-items:center}
+h1{font-size:clamp(42px,5.3vw,66px);line-height:1.14;font-weight:800;letter-spacing:-.03em}
+h1 b{display:block;font-weight:800;color:var(--blue)}
+.hero p{margin-top:22px;max-width:27em;font-size:19px;color:#39424F}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.sheet{width:100%;border-collapse:separate;border-spacing:0;color:var(--text);font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+.sheet caption{padding-bottom:12px;text-align:left;font-size:17px;font-weight:700}
+.sheet th,.sheet td{padding:10px 12px;border-top:1px solid var(--rule);text-align:right;font-weight:500}
+.sheet th:first-child{text-align:left}
+.sheet tbody th,.sheet tbody td{background:var(--white)}
+.sheet thead th:first-child{border-radius:14px 0 0 0}.sheet thead th:last-child{border-radius:0 14px 0 0}.sheet tfoot th{border-radius:0 0 0 14px}.sheet tfoot td:last-child{border-radius:0 0 14px 0}
+.sheet i{font-style:normal;color:var(--soft)}
+.sheet thead th{background:var(--blue);color:#fff;border:0;font-size:15px;font-weight:700;white-space:nowrap}
+.sheet tfoot th,.sheet tfoot td{background:var(--tint);font-weight:800;border-top:2px solid var(--blue)}
+.sheet tbody td:last-child,.sheet tfoot td:last-child{font-weight:800;font-size:19px;color:var(--blue);background:var(--tint)}
+.fake{margin-top:12px!important;font-size:15px!important;color:#39424F!important}
+h2{font-size:clamp(30px,3.9vw,46px);line-height:1.2;font-weight:800;letter-spacing:-.04em}
+.lead{margin-top:12px;font-size:19px;color:var(--soft);max-width:36em}
+section{padding:clamp(60px,8vw,108px) 0}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:28px;border-radius:14px;background:var(--tint);box-shadow:0 0 0 1px var(--rule)}
+.pale{background:var(--pale)}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:44px 28px;margin-top:36px}
+.ex{text-decoration:none}
+.ex img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 0 0 1px var(--rule);transition:box-shadow .15s}
+.ex:hover img{box-shadow:0 0 0 3px var(--blue)}
+.ex h3{margin-top:16px;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.ex p{color:var(--soft)}
+.note{margin-top:32px;font-size:15px;color:var(--soft)}
+.jobs{margin-top:32px;border-top:2px solid var(--blue)}
+.jobs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 104px;gap:8px 32px;align-items:center;padding:24px 0;border-bottom:1px solid var(--rule)}
+.jobs h3{font-size:23px;font-weight:700;letter-spacing:-.03em}
+.jobs p{color:var(--soft)}
+.jobs a{display:inline-flex;justify-self:start;align-items:center;min-height:44px;font-weight:700;color:var(--blue);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:36px}
+.steps li{counter-increment:s;border-top:2px solid var(--blue);padding-top:16px}
+.steps b{display:block;font-size:21px;font-weight:700}
+.steps b::before{content:counter(s) ". ";color:var(--blue)}
+.steps span{display:block;margin-top:6px;color:var(--soft)}
+.ask{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.ask .btn{min-height:64px;padding:8px 14px}
+.blue{background:var(--blue);color:#fff}.blue .lead{color:#fff}
+.blue .fill{background:#fff;color:var(--blue)}.blue .fill:hover{background:var(--tint)}
+.blue .line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.blue .line:hover{background:var(--deep)}
+.blue a:focus-visible{outline-color:#fff}
+footer{background:var(--blue);color:#fff;font-size:15px;padding:0 0 40px}
+footer p{border-top:1px solid #7F9BFA;padding-top:24px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media (max-width:900px){
+.top nav{display:none}.top .wrap{height:60px}
+.hero .wrap{grid-template-columns:1fr}
+.jobs>div{grid-template-columns:1fr;padding:22px 0 14px}
+.steps{grid-template-columns:1fr 1fr}.ask{grid-template-columns:1fr}}
+@media (max-width:560px){
+.hero p,.lead{font-size:18px}
+.go .btn{flex:1 1 100%}
+.sheet{font-size:15px}.sheet th,.sheet td{padding:9px 6px}.sheet th:first-child{padding-left:12px}.sheet td:last-child,.sheet thead th:last-child{padding-right:12px}
+.sheet thead th{font-size:13px;white-space:normal;line-height:1.25}.sheet i{font-size:14px}
+video{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px;border-radius:0}
+.exs{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr;gap:22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ex img{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="#">결지음 스튜디오</a>
-  <nav><a href="#sheets">시트</a><a href="#works">홈페이지</a><a href="#services">하는 일</a><a href="#process">진행 방식</a><a href="#contact">문의</a></nav>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="./img/logo.svg?4" alt="" width="40" height="40">결지음</a>
+  <nav aria-label="메뉴"><a href="#sheets">시트 자동화</a><a href="#works">홈페이지 예시</a><a href="#services">하는 일</a><a href="#process">진행 방식</a></nav>
+  <a class="btn fill" href="#contact">문의하기</a>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap">
-  <h1>작은 가게의 손 가는 일을<br>덜어 드립니다</h1>
-  <p>매번 손으로 합치던 주문표는 구글시트가 모으게 하고, 가게 소개는 링크 하나에 담습니다. 지금 하시는 방식을 먼저 보고, 꼭 필요한 것만 만듭니다.</p>
+  <div>
+    <h1>귀찮은 시트 작업<b>파일만 보내세요</b></h1>
+    <p>매번 손으로 합치고 세던 표를 구글시트가 하게 만듭니다. 무엇을 줄일 수 있는지 먼저 적어 드립니다.</p>
+    <div class="go"><a class="btn fill" href="https://kmong.com/gig/949327">크몽에서 문의하기</a><a class="btn line" href="https://kmong.com/gig/949939">쇼핑몰 정산 시트 보기</a></div>
+  </div>
+  <div>
+    <table class="sheet"><caption>쇼핑몰 세 곳의 주문을 모은 시트</caption>
+    <thead><tr><th scope="col">상품</th><th scope="col">스마트<wbr>스토어</th><th scope="col">쿠팡</th><th scope="col">자사몰</th><th scope="col">보낼 개수</th></tr></thead>
+    <tbody><tr><th scope="row">원목 트레이 <i>소</i></th><td>11</td><td>0</td><td>5</td><td>16</td></tr><tr><th scope="row">유리 보관용기 3종</th><td>5</td><td>6</td><td>1</td><td>12</td></tr><tr><th scope="row">원목 트레이 <i>대</i></th><td>2</td><td>5</td><td>2</td><td>9</td></tr><tr><th scope="row">주방 매트 <i>베이지</i></th><td>5</td><td>0</td><td>3</td><td>8</td></tr><tr><th scope="row">면 행주 10장</th><td>2</td><td>5</td><td>0</td><td>7</td></tr><tr><th scope="row">보온 텀블러 500ml <i>블랙</i></th><td>0</td><td>4</td><td>3</td><td>7</td></tr><tr><th scope="row">주방 매트 <i>그레이</i></th><td>4</td><td>3</td><td>0</td><td>7</td></tr><tr><th scope="row">보온 텀블러 500ml <i>아이보리</i></th><td>0</td><td>3</td><td>0</td><td>3</td></tr><tr><th scope="row">선물 포장 상자</th><td>0</td><td>0</td><td>2</td><td>2</td></tr></tbody>
+    <tfoot><tr><th scope="row">합계</th><td>29</td><td>26</td><td>16</td><td>71</td></tr></tfoot></table>
+    <p class="fake">가짜 자료로 만든 예시입니다.</p>
+  </div>
 </div></div>
 
-<section id="sheets"><div class="wrap">
+<section id="sheets" class="demo"><div class="wrap">
   <h2>주문표 세 장이 한 장으로</h2>
-  <p class="lead">쇼핑몰마다 다르게 적힌 상품 이름을 하나로 세고, 취소된 주문은 뺍니다.</p>
-  <div class="merge">
-    <div class="from"><table><caption>스마트스토어</caption><tr><td>린넨 앞치마 / 베이지</td><td>2</td></tr><tr><td>유리 물병</td><td>1</td></tr></table><table><caption>쿠팡</caption><tr><td>앞치마(베이지)</td><td>1</td></tr><tr><td>유리물병 500ml</td><td>4</td></tr></table><table><caption>자사몰</caption><tr><td>린넨앞치마 베이지</td><td>1</td></tr><tr class=off><td>유리 물병</td><td>2 취소</td></tr></table></div>
-    <div class="arrow" aria-hidden="true"></div>
-    <div class="to"><table><caption>오늘 보낼 개수</caption><tr><td>린넨 앞치마 베이지</td><td>4</td></tr><tr><td>유리 물병</td><td>5</td></tr></table><p>취소된 주문 1건은 뺐습니다.</p></div>
-  </div>
-  <p class="note">이해를 돕기 위한 예시 자료입니다. 주문표는 쇼핑몰에서 직접 내려받아 붙여넣으시면 됩니다.</p>
-  <div class="more">
-    <p>이런 일도 줄여 드립니다. 날짜별이나 상품별 합계 내기, 겹친 줄 찾기, 수수료와 원가를 빼고 남은 돈 계산하기, 구글폼으로 받은 접수 정리하기.</p>
-    <p><a href="https://kmong.com/gig/949327">구글시트 자동화 자세히 보기</a><a href="https://kmong.com/gig/949939">쇼핑몰 정산 시트 자세히 보기</a></p>
-  </div>
+  <p class="lead">쇼핑몰마다 다르게 적힌 상품 이름을 하나로 세고, 취소된 주문은 뺍니다. 시트가 실제로 움직이는 화면입니다.</p>
+  <video controls muted playsinline preload="none" poster="./img/sheet-demo.jpg?4" width="1920" height="1080" aria-label="주문표 세 장을 한 장으로 모으는 시트 시연, 16초, 소리 없음"><source src="./img/sheet-demo.mp4?4" type="video/mp4"></video>
+  <p class="fake">16초, 소리 없음. 주문표는 쇼핑몰에서 직접 내려받아 붙여넣으시면 됩니다. 취소되거나 겹친 줄은 빼고 세어서, 모은 줄 수와 주문 건수가 다를 수 있습니다. 표 세 개를 모으는 일은 크몽 상품의 DELUXE에 해당합니다.</p>
 </div></section>
 
-<section id="works"><div class="wrap">
-  <h2>홈페이지 예시</h2>
-  <p class="lead">눌러서 실제 페이지를 휴대폰과 컴퓨터에서 확인해 보세요.</p>
-  <div class="works">
-    <a class="work" href="./madang.html">
-      <div class="thumb t1">마당꽃집</div>
-      <div class="body"><h3>마당꽃집</h3><p>동네 꽃집의 소개, 대표 상품, 가격, 오시는 길, 예약 문의를 한 페이지에 담았습니다.</p><span class="tag">꽃집 · 한 페이지 홈페이지</span></div>
-    </a>
-    <a class="work" href="./oneulmeori/">
-      <div class="thumb t2">오늘머리</div>
-      <div class="body"><h3>오늘머리 헤어</h3><p>1인 예약제 미용실의 상담 방식과 스타일 사진, 예약 방법을 정리했습니다.</p><span class="tag">미용실 · 한 페이지 홈페이지</span></div>
-    </a>
-    <a class="work" href="./neurinson/">
-      <div class="thumb t3">느린손</div>
-      <div class="body"><h3>느린손 도자기 공방</h3><p>물레 클래스와 그릇이 완성되기까지 다섯 주의 과정을 단계별로 보여 줍니다.</p><span class="tag">공방 · 한 페이지 홈페이지</span></div>
-    </a>
-    <a class="work" href="./golmok/">
-      <div class="thumb t4">골목끝 커피</div>
-      <div class="body"><h3>골목끝 커피</h3><p>그날 나오는 빵과 오늘 공지를 먼저 보여 주는 작은 동네 카페 페이지입니다.</p><span class="tag">카페 · 한 페이지 홈페이지</span></div>
-    </a>
-  </div>
-  <p class="note">위 예시는 모두 포트폴리오용으로 만든 가상의 가게이며, 가게 이름·주소·전화번호도 가상입니다.</p>
+<section id="works" class="pale"><div class="wrap">
+  <h2>가게 홈페이지도 만듭니다</h2>
+  <p class="lead">눌러서 실제 페이지를 확인해 보세요.</p>
+  <div class="exs"><a class="ex" href="./madang.html"><img src="./img/ex-madang.jpg" alt="마당꽃집 예시 홈페이지 첫 화면" width="1000" height="750" loading="lazy"><h3>마당꽃집</h3><p>꽃집. 대표 상품과 가격, 오시는 길, 예약 문의</p></a><a class="ex" href="./oneulmeori/"><img src="./img/ex-oneulmeori.jpg" alt="오늘머리 헤어 예시 홈페이지 첫 화면" width="1000" height="750" loading="lazy"><h3>오늘머리 헤어</h3><p>미용실. 상담 방식과 스타일 사진, 예약 방법</p></a><a class="ex" href="./neurinson/"><img src="./img/ex-neurinson.jpg" alt="느린손 도자기 공방 예시 홈페이지 첫 화면" width="1000" height="750" loading="lazy"><h3>느린손 도자기 공방</h3><p>공방. 클래스 안내와 그릇이 완성되는 다섯 주</p></a><a class="ex" href="./golmok/"><img src="./img/ex-golmok.jpg" alt="골목끝 커피 예시 홈페이지 첫 화면" width="1000" height="750" loading="lazy"><h3>골목끝 커피</h3><p>카페. 오늘 나오는 빵과 공지</p></a></div>
+  <p class="note">모두 예시로 만든 가상의 가게이며, 가게 이름과 주소, 전화번호도 가상입니다.</p>
 </div></section>
 
 <section id="services"><div class="wrap">
   <h2>하는 일</h2>
-  <p class="lead">작게, 그러나 한 건 한 건 제대로 만듭니다.</p>
-  <div class="services">
-    <div class="svc"><h3>구글시트 자동화</h3><p>쓰시던 표나 화면 캡처를 보고, 매번 손으로 하던 정리와 계산을 시트가 하게 만듭니다. 엑셀로 하시던 일은 구글시트로 옮겨 드립니다.</p></div>
-    <div class="svc"><h3>한 페이지 홈페이지</h3><p>가게 소개, 메뉴나 상품, 가격, 위치, 예약 방법을 한 페이지에 담아 인스타 프로필 링크로 쓸 수 있게 만듭니다.</p></div>
-    <div class="svc"><h3>상품 상세페이지</h3><p>스마트스토어나 판매 페이지에 올릴 상품 설명 이미지를 기획부터 디자인까지 만듭니다.</p></div>
+  <div class="jobs">
+    <div><h3>구글시트 자동화</h3><p>쓰시던 표나 화면 캡처를 보고, 손으로 하던 정리와 계산을 시트가 하게 만듭니다. 엑셀로 하시던 일은 구글시트로 옮겨 드립니다.</p><a href="https://kmong.com/gig/949327">크몽에서 보기</a></div>
+    <div><h3>쇼핑몰 정산 시트</h3><p>붙여넣은 주문을 모으고 수수료와 원가를 빼서 남은 돈을 계산합니다.</p><a href="https://kmong.com/gig/949939">크몽에서 보기</a></div>
+    <div><h3>한 페이지 홈페이지</h3><p>가게 소개, 메뉴나 상품, 가격, 위치, 예약 방법을 한 페이지에 담습니다. 인스타 프로필 링크로 쓸 수 있습니다.</p><a href="#works">예시 보기</a></div>
+    <div><h3>상품 상세페이지</h3><p>스마트스토어나 판매 페이지에 올릴 상품 설명 이미지를 기획부터 디자인까지 만듭니다.</p><a href="https://kmong.com/@%EA%B2%B0%EC%A7%80%EC%9D%8C%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4">크몽에서 문의</a></div>
   </div>
   <p class="note">기획과 글, 디자인, 시트 제작에 AI 도구를 함께 씁니다. 드리기 전에 직접 확인하고 다듬습니다.</p>
 </div></section>
 
-<section id="process"><div class="wrap">
+<section id="process" class="pale"><div class="wrap">
   <h2>진행 방식</h2>
   <p class="lead">연락부터 납품까지 플랫폼 채팅 안에서 진행합니다.</p>
   <ol class="steps">
@@ -143,14 +161,13 @@ h1,h2,h3,p,span{word-break:keep-all}
   </ol>
 </div></section>
 
-<section id="contact"><div class="wrap">
-  <div class="contact">
-    <h2>문의</h2>
-    <p>숨고와 크몽에서 '결지음 스튜디오'를 찾아 채팅으로 문의해 주세요. 금액과 일정은 채팅에서 자세히 안내해 드립니다.</p>
-  </div>
+<section id="contact" class="blue"><div class="wrap">
+  <h2>어떤 일을 줄이고 싶으세요?</h2>
+  <p class="lead">누르시면 크몽으로 바로 갑니다. 금액과 일정은 채팅에서 안내해 드립니다.</p>
+  <div class="ask"><a class="btn fill" href="https://kmong.com/gig/949327">시트 자동화 문의</a><a class="btn line" href="https://kmong.com/gig/949939">쇼핑몰 정산 문의</a><a class="btn line" href="https://kmong.com/@%EA%B2%B0%EC%A7%80%EC%9D%8C%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4">홈페이지·상세페이지 문의</a></div>
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 결지음 스튜디오</div></footer>
+<footer><div class="wrap"><p>© 2026 결지음</p></div></footer>
 </body>
 </html>

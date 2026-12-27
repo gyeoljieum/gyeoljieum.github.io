@@ -69,7 +69,7 @@ figcaption small{display:block;color:#EDE7DF;font-size:14px;font-weight:400}
 .reviews{padding-top:0;padding-bottom:96px}
 .reviews .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .rv{border:1px dashed #4A4643;padding:28px 24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.rv .q{font-family:var(--display);font-size:20px;color:#6E6862;line-height:1.5}
+.rv .q{font-family:var(--display);font-size:20px;color:#A69E95;line-height:1.5}
 .rv .meta{font-size:14px;color:var(--ash)}
 .rvnote{margin-top:18px;font-size:15px;color:var(--ash)}
 
@@ -78,7 +78,7 @@ figcaption small{display:block;color:#EDE7DF;font-size:14px;font-weight:400}
 .owner .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;padding-top:96px;padding-bottom:96px;align-items:center}
 .owner img{aspect-ratio:4/5;object-fit:cover;width:100%}
 .owner h2{margin-top:14px}
-.owner .eyebrow{color:#7A736B}
+.owner .eyebrow{color:#5F5851}
 .owner p.body{margin-top:22px;font-size:17px;color:#3A3633;max-width:34em}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border-top:1px solid var(--lineL)}
 .facts div{padding:16px 0;border-bottom:1px solid var(--lineL);font-size:16px}
@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line);padding:28px 24px 110px;color:var(--ash)
   .owner .wrap,.visit .cols,.plist{grid-template-columns:1fr;gap:32px}
   .owner .wrap{padding-top:64px;padding-bottom:64px}
   .look,.prices{padding-top:64px;padding-bottom:64px}
-  .bar{display:grid;padding-bottom:52px}
+  .bar{display:grid;padding-bottom:env(safe-area-inset-bottom)}
   footer{padding-bottom:150px}
   .hero .cta .btn:not(.big),.hero .cta .tel{display:none}
   .hero .cta .btn.big{width:100%;justify-content:center}
@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:28px 24px 110px;color:var(--ash)
 </style>
 </head>
 <body>
-<div class="demo">포트폴리오용 예시 페이지예요. 실제로 운영하는 가게가 아니에요.</div>
+<div class="demo">포트폴리오용 예시 페이지예요. 실제로 운영하는 가게가 아니에요. <a href="../#works" style="display:inline-block;padding:10px 6px;color:inherit;font-weight:700;text-underline-offset:4px">결지음으로 돌아가기</a></div>
 
 <header class="hero">
   <div class="photo" role="img" aria-label="어두운 벽과 분홍 커튼, 미용 의자 하나가 놓인 작은 미용실"></div>
@@ -270,7 +270,7 @@ footer{border-top:1px solid var(--line);padding:28px 24px 110px;color:var(--ash)
 
 <script>
 (function(){var f=document.querySelector('.float'),h=document.querySelector('.hero');if(!f||!h)return;
-function u(){f.style.opacity=(window.scrollY>h.offsetHeight-200)?'1':'0';f.style.pointerEvents=(window.scrollY>h.offsetHeight-200)?'auto':'none';}
+function u(){var on=window.scrollY>h.offsetHeight-200&&document.querySelector('footer').getBoundingClientRect().top>window.innerHeight-20;f.style.opacity=on?'1':'0';f.style.visibility=on?'visible':'hidden';}
 f.style.transition='opacity .25s';u();window.addEventListener('scroll',u,{passive:true});})();
 </script>
 </body>

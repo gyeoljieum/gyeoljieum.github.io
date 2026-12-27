@@ -29,7 +29,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,44px);l
 .hero .copy{padding:60px 56px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .brand{font-family:var(--display);font-weight:700;font-size:23px}
 .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,5.6vw,80px);line-height:1.15;letter-spacing:-.03em;margin-top:30px;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--clay)}
+.hero h1 em{font-style:normal;color:var(--clayD)}
 .hero .sub{font-size:19px;color:var(--soft);margin-top:22px;max-width:23em}
 .hero .photo{background:url(img/hero.jpg) center 40%/cover no-repeat;min-height:420px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:30px}
@@ -62,7 +62,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,44px);l
 .card.feature{background:var(--paper2);grid-row:span 2}
 .card > img{aspect-ratio:16/10;object-fit:cover;margin:-30px -28px 6px;width:calc(100% + 56px);max-width:none}
 .card.feature img{aspect-ratio:16/10;object-fit:cover;margin:-30px -28px 6px;width:calc(100% + 56px);max-width:none}
-.card .tag{font-size:14px;color:var(--clay);font-weight:700}
+.card .tag{font-size:14px;color:var(--clayD);font-weight:700}
 .card h3{font-family:var(--display);font-size:25px;line-height:1.3}
 .card p{font-size:16px;color:var(--soft)}
 .card .price{font-family:var(--display);font-size:26px;margin-top:auto;font-variant-numeric:tabular-nums}
@@ -105,7 +105,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,44px);l
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:12px 0;border-bottom:1px solid var(--line)}
 td:last-child{text-align:right}
-tr.today td{color:var(--clay);font-weight:700}
+tr.today td{color:var(--clayD);font-weight:700}
 .addr{font-family:var(--display);font-size:23px;line-height:1.5}
 .visit p{color:var(--soft);margin-top:10px}
 footer{border-top:1px solid var(--line);padding:28px 24px 110px;color:var(--soft);font-size:13px;text-align:center}
@@ -133,13 +133,13 @@ footer{border-top:1px solid var(--line);padding:28px 24px 110px;color:var(--soft
   .weeks .wrap,.owner .wrap{padding-top:64px;padding-bottom:64px}
   .classes,.kiln{padding-top:64px;padding-bottom:64px}
   .float{display:none}
-  .bar{display:grid;padding-bottom:52px}
+  .bar{display:grid;padding-bottom:env(safe-area-inset-bottom)}
   footer{padding-bottom:150px}
 }
 </style>
 </head>
 <body>
-<div class="demo">포트폴리오용 예시 페이지예요. 실제로 운영하는 공방이 아니에요.</div>
+<div class="demo">포트폴리오용 예시 페이지예요. 실제로 운영하는 공방이 아니에요. <a href="../#works" style="display:inline-block;padding:10px 6px;color:inherit;font-weight:700;text-underline-offset:4px">결지음으로 돌아가기</a></div>
 
 <header class="hero">
   <div class="copy">
@@ -308,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:28px 24px 110px;color:var(--soft
 
 <script>
 (function(){var f=document.querySelector('.float'),h=document.querySelector('.hero');if(!f||!h)return;
-function u(){f.style.opacity=(window.scrollY>h.offsetHeight-200)?'1':'0';f.style.pointerEvents=(window.scrollY>h.offsetHeight-200)?'auto':'none';}
+function u(){var on=window.scrollY>h.offsetHeight-200&&document.querySelector('footer').getBoundingClientRect().top>window.innerHeight-20;f.style.opacity=on?'1':'0';f.style.visibility=on?'visible':'hidden';}
 f.style.transition='opacity .25s';u();window.addEventListener('scroll',u,{passive:true});})();
 </script>
 </body>

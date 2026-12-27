@@ -1444,3 +1444,11 @@ section[id],
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 휴대폰에서는 글씨가 큰 약도를 보여 준다 */
+.map-small { display: none; }
+@media (max-width: 600px) {
+  .map-card .map-svg { display: none; }
+  .map-card .map-small { display: block; }
+}
+input::placeholder, textarea::placeholder { color: #655c52 !important; opacity: 1 !important; }
